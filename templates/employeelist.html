@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container w-75">
+    <h2 class="text-center  mt-2 p-5">welcome to employees </h2>
+  <table class="table bg-light table-borderd ">
+    <tr class="text-center">
+      <th>NAME</th>
+      <th>DEPARTMENT</th>
+      <th>DESIGNATION</th>
+      <th>MORE</th>
+    </tr>
+    {% for i in employee %}
+    <tr class="text-center">
+      <td>{{i.name}}</td>
+      <td>{{i.department}}</td>
+      <td>{{i.designation}}</td>
+      <td><a href="{% url 'employees:detail' i.id %}" class="btn btn-success">Details</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</div>
+{% endblock %}

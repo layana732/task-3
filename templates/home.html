@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container text-center mt-2 p-5 ">
+    <h2>KNOW OUR EMPLOYEES </h2></div>
+    <div class="card text-center mb-3 container w-50">
+  <div class="card-body">
+    <h5 class="card-title">ADD EMPLOYEE DETAILS</h5>
+    <p class="card-text">Add details of new employees</p>
+    <a href="{% url 'employees:addemployee'%}" class="btn btn-success">ADD</a>
+  </div>
+</div>
+    <div class="card text-center  mb-3 container w-50">
+  <div class="card-body">
+    <h5 class="card-title">VIEW EMPLOYEE DETAILS</h5>
+    <p class="card-text">View employee list</p>
+    <a href="{% url 'employees:employeelist'%}" class="btn btn-success">VIEW</a>
+  </div>
+</div>
+{% endblock %}

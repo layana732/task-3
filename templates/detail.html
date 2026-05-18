@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container border border-3 mt-3 p-5 w-75 text-center">
+    <h2 class="mb-3 mt 3 "><u> Employee Details Page</u></h2>
+
+<div class="card mb-3 mx-auto " style="width:50rem;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{employee.image.url}}" class="img-fluid rounded-start" alt="..." height="400px">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body ps-5">
+        <h5 class="card-title mt-3 mb-3"><b>{{employee.name}}</b></h5>
+        <p class="card-text mb-3"><span class="text-success">EMPID</span>:{{employee.empid}}</p>
+        <p class="card-text mb-3"><span class="text-success">DEPARTMENT</span>:<i>{{employee.department}}</i></p>
+        <p class="card-text mb-3"><span class="text-success">DESIGNATION</span>:{{employee.designation}}</p>
+        <p class="card-text mb-3"><span class="text-success">SALARY</span>:{{employee.salary}}</p>
+          <a href="{% url 'employees:update' employee.id %}" class="btn btn-success">Update</a> <a href="{% url 'employees:delete' employee.id %}" class="btn btn-success">Delete</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}
